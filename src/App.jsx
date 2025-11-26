@@ -38,9 +38,9 @@ export default function App() {
         type="number"
         name="age"
         onKeyUp={(data) => setAge(data)}
-        format={/[0-9]*/}
+        format={/[0-9]
         errorMsg="L'age doit être un nombre positif"
-      /> */}
+        />*/}
     </div>
   )
 }

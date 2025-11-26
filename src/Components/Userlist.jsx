@@ -10,6 +10,7 @@ export default function UserList({ }) {
     const [pageCount, setPageCount] = useState(0);
     const [page, setPage] = useState(1);
     const [searchTerm, setSearchTerm] = useState();
+    const searchButtonRef = useRef();
 
 
 
@@ -29,8 +30,8 @@ export default function UserList({ }) {
             <div className="search">
                 <Input id="search-term" name="search-term" format={/.{3,}/} onKeyUp={value => {
                     setSearchTerm(value);
-                }} />
-                <button onClick={() => {}} disabled={true}><Search /></button>
+                }} submitRef={searchButtonRef} />
+                <button onClick={() => {}} ref={searchButtonRef} disabled={true}><Search /></button>
             </div>
             <div className="user-list">
                 {users.map(user => <User user={user} />)}
