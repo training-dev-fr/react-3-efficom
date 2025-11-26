@@ -1,32 +1,46 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import './App.css'
-import Login from './Components/Login'
-import Product from './Components/Product'
-import User from './Components/User';
+import Input from './Components/Input';
+import UserList from './Components/Userlist';
+
 
 export default function App() {
-  const [users, setUsers] = useState([]);
 
-  useEffect(() => {
-    fetch('http://localhost:3000/user/1',{
-      method: "POST"
-    })
-      .then(result => result.json())
-      .then(data => setUsers(data.data));
-  }, [setUsers])
-
-  const [counter, setCounter] = useState(0);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [age, setAge] = useState(0);
 
   return (
     <div className="welcome">
       Bienvenu sur ce site.
-      { users.map(user => <User user={user} />)}
-      {/* <button onClick={() => setCounter((prev) => prev + 1)}>Cliquez ici {counter}</button>
-      <Login /> */}
-      {/* {products.map(product => (
-        <Product product={product} />
-      ))} */}
-
+      <UserList />
+      {/* <Input
+        label="Email"
+        id="email"
+        type="email"
+        name="email"
+        onKeyUp={(data) => setEmail(data)}
+        format={/(.*)@(.*)/}
+        errorMsg="L'adresse email doit comporter un @"
+      />
+      <Input
+        label="Mot de passe"
+        id="password"
+        type="password"
+        name="password"
+        onKeyUp={(data) => setPassword(data)}
+        format={/[a-zA-Z0-9]{6,}/}
+        errorMsg="Le mot de passe peut contenir des minuscules, majuscules nombres et doit faire au moins 6 caractères"
+      />
+      <Input
+        label="Age"
+        id="age"
+        type="number"
+        name="age"
+        onKeyUp={(data) => setAge(data)}
+        format={/[0-9]*/}
+        errorMsg="L'age doit être un nombre positif"
+      /> */}
     </div>
   )
 }

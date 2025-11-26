@@ -1,30 +1,41 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import './Login.css';
+import Input from './Input';
 
 export default function Login({ }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const submitRef = useRef();
 
     const sendLogin = () => {
-            console.log({
-                email,
-                password
-            })
+        console.log({
+            email,
+            password
+        })
     }
     return (
         <div className=''>
             <div className="form">
                 <div className="form-group">
                     <label htmlFor="email">Email</label>
-                    <input type="email" name="email" id="email" onKeyUp={(e) => setEmail(e.target.value)}/>
+                    <Input
+                        label="Email"
+                        id="email"
+                        type="email"
+                        name="email"
+                        onKeyUp={(data) => setEmail(data)}
+                        format={/(.*)@(.*)/}
+                        errorMsg="L'adresse email doit comporter un @"
+                        submit={submitRef}
+                            />
                     {email}
                 </div>
                 <div className="form-group">
                     <label htmlFor="password">Mot de passe</label>
-                    <input type="password" name="password" id="password" onKeyUp={(e) => setPassword(e.target.value)}/>
+                    <input type="password" name="password" id="password" onKeyUp={(e) => setPassword(e.target.value)} />
                 </div>
                 <div className="form-group">
-                    <button onClick={sendLogin}>Connexion</button>
+                    <button onClick={sendLogin} ref={submitRef}>Connexion</button>
                 </div>
             </div>
         </div>
